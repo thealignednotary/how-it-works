@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works | The Aligned Notary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #637761;
+    --brand-dark: #4a5a48;
+    --sage-dark: #4d7a6a;
+    --charcoal: #000000;
+    --muted: #444444;
+    --divider: #e0dbd2;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 24px rgba(44,44,44,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: #000000;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HERO */
+  .hero {
+    background: #637761;
+    padding: 52px 24px 40px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.15;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* FREE TEXT INTRO */
+  .intro-text {
+    font-size: 15px;
+    color: #000;
+    line-height: 1.8;
+    margin: 32px 0 8px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #000;
+    margin: 36px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--divider);
+    line-height: 1.2;
+  }
+
+  /* CARD */
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--divider);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: 14px 0 16px;
+  }
+
+  .card-body {
+    font-size: 14px;
+    color: #000;
+    line-height: 1.75;
+  }
+
+  /* GREEN CARD */
+  .green-card {
+    background: #eef4ee;
+    border: 1px solid #c4d8c2;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .green-card .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 14px;
+  }
+
+  /* CHECK LIST */
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #000;
+    line-height: 1.5;
+  }
+
+  .check {
+    color: var(--sage-dark);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .green-note {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: #000;
+    line-height: 1.7;
+  }
+
+  /* PROBLEM LIST — white card style */
+  .problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .problem-item {
+    background: #f8f8f8;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: #000;
+    line-height: 1.5;
+  }
+
+  .problem-item strong {
+    color: #000;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .privacy-note {
+    background: #f8f8f8;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #000;
+    margin-top: 12px;
+    line-height: 1.55;
+  }
+
+  /* BENEFITS GRID */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .benefit-item {
+    background: #f8f8f8;
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .benefit-icon { font-size: 20px; margin-bottom: 6px; }
+
+  .benefit-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 4px;
+  }
+
+  .benefit-desc {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-content strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 2px;
+  }
+
+  .step-content span {
+    font-size: 13.5px;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  /* NEED LIST */
+  .need-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .need-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f8f8;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #000;
+  }
+
+  .need-item span { font-size: 20px; }
+
+  /* IN-PERSON LIST — green arrows */
+  .inperson-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .inperson-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #000;
+    line-height: 1.5;
+  }
+
+  .arrow-green {
+    color: var(--brand);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 600;
+  }
+
+  /* WARN BOX */
+  .warn-box {
+    background: #fff8e6;
+    border: 1px solid #f0d98a;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #7a5c1e;
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    line-height: 1.55;
+  }
+
+  /* TAGLINE CARD */
+  .tagline-card {
+    background: var(--brand);
+    border-radius: 16px;
+    padding: 28px 20px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .tagline-card .handshake { font-size: 28px; margin-bottom: 10px; }
+
+  .tagline-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .tagline-card p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  /* BOTTOM CTA */
+  .bottom-cta {
+    background: linear-gradient(135deg, #2c3e35 0%, #3d5a4e 100%);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .bottom-cta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 22px;
+  }
+
+  .cta-btn {
+    display: block;
+    max-width: 260px;
+    margin: 0 auto 16px;
+    background: #fff;
+    color: #637761;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(99,119,97,0.3);
+  }
+
+  .cta-btn:hover {
+    background: #f7f4ef;
+    transform: translateY(-1px);
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 20px 0 0;
+  }
+
+  .contact-line {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .contact-line a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>What Is<br><em>Online Notarization?</em></h1>
+</div>
+
+<div class="container">
+
+  <!-- 1. INTRO — free text -->
+  <p class="intro-text">Online notarization allows you to have your documents notarized safely and legally from anywhere in the world. Through a secure audio-video platform, you'll meet with me virtually to verify your identity, witness your signature, and attach an electronic seal — without ever leaving home.</p>
+
+  <!-- 2. IS IT SAFE & LEGAL — green card, builds trust first -->
+  <div class="section-label">Is It Safe &amp; Legal?</div>
+  <div class="green-card">
+    <div class="card-title">Yes — fully legal and fully protected.</div>
+    <ul class="check-list">
+      <li><span class="check">✓</span> Legally recognized in all U.S. states</li>
+      <li><span class="check">✓</span> Encrypted and secure for your privacy</li>
+      <li><span class="check">✓</span> Recorded and stored as required by law</li>
+      <li><span class="check">✓</span> Multi-step identity verification for full protection</li>
+    </ul>
+    <div class="green-note">Online notarization keeps the signing process simple, efficient, and compliant — while protecting your records and identity every step of the way.</div>
+  </div>
+
+  <!-- 3. WHY NOT BANK/UPS — white card -->
+  <div class="section-label">Why Not Just Use a Bank or UPS Store?</div>
+  <div class="card">
+    <div class="card-body" style="margin-bottom:14px;">Traditional walk-in notary options come with real limitations:</div>
+    <div class="problem-list">
+      <div class="problem-item"><strong>Bank Branches</strong> Limited hours, often only free for account holders.</div>
+      <div class="problem-item"><strong>UPS / Office Supply Stores</strong> Staff notaries aren't always available — and may not be deeply familiar with the full range of notarial laws and document types.</div>
+      <div class="problem-item"><strong>Law Offices</strong> Usually appointment-only, with higher fees.</div>
+      <div class="problem-item"><strong>Government Offices</strong> Business hours only, often with long wait times.</div>
+    </div>
+    <div class="privacy-note">🔐 Many walk-in locations are public and busy — you don't always get the private, confidential environment your sensitive documents deserve.</div>
+  </div>
+
+  <!-- 4. BENEFITS -->
+  <div class="section-label">Benefits</div>
+  <div class="card">
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">🏠</div>
+        <div class="benefit-title">Convenient &amp; Time-Saving</div>
+        <div class="benefit-desc">No travel, printers, or scanners — perfect for busy schedules.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🌍</div>
+        <div class="benefit-title">Access Anywhere</div>
+        <div class="benefit-desc">From your home, office, or anywhere with internet access.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🔒</div>
+        <div class="benefit-title">Secure &amp; Compliant</div>
+        <div class="benefit-desc">Encrypted sessions with a full audit trail, accepted for most real estate, business, and personal documents.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Faster Turnaround</div>
+        <div class="benefit-desc">The entire process can be completed in minutes, not hours or days.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">👥</div>
+        <div class="benefit-title">Multiple Signers</div>
+        <div class="benefit-desc">Perfect when parties are in different cities, states, or countries.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🌱</div>
+        <div class="benefit-title">Eco-Friendly</div>
+        <div class="benefit-desc">No travel, no extra paper — a greener way to notarize.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. HOW IT WORKS -->
+  <div class="section-label">How It Works</div>
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <strong>Upload Your Document</strong>
+          <span>Send your document through my secure platform before your session.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <strong>Verify Your Identity</strong>
+          <span>Complete a quick, secure ID verification process — takes just a few minutes.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <strong>Meet Live</strong>
+          <span>Join a secure audio-video session — think Zoom or FaceTime, but built for notarization.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <strong>Sign &amp; Seal</strong>
+          <span>Sign your documents electronically while I complete the certificate and apply an official electronic seal.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <strong>Receive Instantly</strong>
+          <span>Your notarized, tamper-evident documents are delivered immediately via download or email (PDF).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. WHAT YOU NEED -->
+  <div class="section-label">What You Need</div>
+  <div class="card">
+    <div class="need-list">
+      <div class="need-item"><span>🪪</span> Government-issued photo ID</div>
+      <div class="need-item"><span>💻</span> Computer, tablet, or smartphone with video, audio &amp; stable internet</div>
+      <div class="need-item"><span>📄</span> A clear, complete document</div>
+    </div>
+  </div>
+
+  <!-- 7. IN-PERSON NOTE — green arrows -->
+  <div class="section-label">A Note on In-Person Notarization</div>
+  <div class="card">
+    <div class="card-body" style="margin-bottom:14px;">Even with all the benefits of online notarization, in-person is still the right fit in some cases:</div>
+    <ul class="inperson-list">
+      <li><span class="arrow-green">→</span> When state law requires a wet signature</li>
+      <li><span class="arrow-green">→</span> If signers aren't comfortable with technology</li>
+      <li><span class="arrow-green">→</span> For sensitive signings in hospitals, nursing homes, or assisted living facilities</li>
+      <li><span class="arrow-green">→</span> Complex signings where all parties prefer face-to-face</li>
+    </ul>
+    <div class="warn-box">⚠️ Not sure which option is right for you? Reach out — I'll help you figure it out before you book.</div>
+  </div>
+
+  <!-- 8. TAGLINE CARD -->
+  <div class="tagline-card">
+    <div class="handshake">🤝</div>
+    <h3>Aligned with You, Wherever You Are</h3>
+    <p>Whether you're across town, across the country, or across the world — I make it easy to get the notarization you need, when you need it.</p>
+  </div>
+
+  <!-- 9. BOTTOM CTA -->
+  <div class="bottom-cta">
+    <h3>Ready to get started?</h3>
+    <a href="https://form.jotform.com/261094976367168" class="cta-btn">📅 Book an Appointment</a>
+    <div class="contact-block">
+      <div class="contact-line">📞 <a href="tel:+19045217478">+1 (904) 521-7478</a> — Call or Text</div>
+      <div class="contact-line">📧 <a href="mailto:ariel@thealignednotary.com">ariel@thealignednotary.com</a></div>
+    </div>
+    <div class="footer-copy">© 2025 The Aligned Notary, LLC. All rights reserved.</div>
+  </div>
+
+</div>
+</body>
+</html>
